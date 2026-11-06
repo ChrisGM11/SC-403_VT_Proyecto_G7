@@ -1,4 +1,3 @@
-
 package com.ProyectoG7.Constructora.domain;
 
 import jakarta.persistence.*;
@@ -14,6 +13,13 @@ public class Cliente {
     private Long idCliente;
 
     private String nombre;
+
+    @Column(unique = true)
+    private String identificacion;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
     private String telefono;
     private String correo;
     private String direccion;

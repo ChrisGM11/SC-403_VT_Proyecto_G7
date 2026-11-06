@@ -1,67 +1,77 @@
 
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Gestión de Clientes</title>
-    <link rel="stylesheet"
-          th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
-</head>
-<body class="bg-dark text-white">
+    <head>
+        <meta charset="UTF-8">
+        <title>Gestión de Clientes</title>
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    </head>
+    <body class="bg-dark text-white">
 
-<div class="container mt-5">
+        <div class="container mt-5">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Gestión de Clientes</h2>
-        <a th:href="@{/clientes/nuevo}" class="btn btn-primary">
-            Nuevo cliente
-        </a>
-    </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Gestión de Clientes</h2>
+                <a th:href="@{/clientes/nuevo}" class="btn btn-primary">
+                    Nuevo cliente
+                </a>
+            </div>
 
-    <table class="table table-dark table-striped">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Teléfono</th>
-                <th>Correo</th>
-                <th>Dirección</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th>Dirección</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
 
-        <tbody>
-            <tr th:each="cliente : ${clientes}">
-                <td th:text="${cliente.idCliente}"></td>
-                <td th:text="${cliente.nombre}"></td>
-                <td th:text="${cliente.telefono}"></td>
-                <td th:text="${cliente.correo}"></td>
-                <td th:text="${cliente.direccion}"></td>
-                <td>
-                    <a th:href="@{/clientes/editar/{id}(id=${cliente.idCliente})}"
-                       class="btn btn-warning btn-sm">
-                        Editar
-                    </a>
+                <tbody>
+                    <tr th:each="cliente : ${clientes}">
+                        <td th:text="${cliente.idCliente}"></td>
+                        <td th:text="${cliente.nombre}"></td>
+                        <td th:text="${cliente.telefono}"></td>
+                        <td th:text="${cliente.correo}"></td>
+                        <td th:text="${cliente.direccion}"></td>
+                        <td>
+                            <a th:href="@{/clientes/editar/{id}(id=${cliente.idCliente})}"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
 
-                    <form th:action="@{/clientes/eliminar/{id}(id=${cliente.idCliente})}"
-                          method="post" class="d-inline">
-                        <button type="submit" class="btn btn-danger btn-sm"
-                                onclick="return confirm('¿Eliminar este cliente?')">
-                            Eliminar
-                        </button>
-                    </form>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+                            <form th:if="${cliente.activo}"
+                                  th:action="@{/clientes/desactivar/{id}(id=${cliente.idCliente})}"
+                                  method="post"
+                                  style="display:inline;">
 
-    <p th:if="${#lists.isEmpty(clientes)}"
-       class="text-center text-secondary">
-        No hay clientes registrados.
-    </p>
+                                <button type="submit"
+                                        class="btn btn-warning btn-sm"
+                                        onclick="return confirm('¿Desea desactivar este cliente?');">
+                                    Desactivar
+                                </button>
 
-</div>
+                            </form>
 
-<script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
-</body>
+                            <span th:unless="${cliente.activo}"
+                                  class="badge bg-secondary">
+                                Inactivo
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p th:if="${#lists.isEmpty(clientes)}"
+               class="text-center text-secondary">
+                No hay clientes registrados.
+            </p>
+
+        </div>
+
+        <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    </body>
 </html>

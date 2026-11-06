@@ -1,4 +1,3 @@
-
 package com.ProyectoG7.Constructora.controller;
 
 import com.ProyectoG7.Constructora.domain.Cliente;
@@ -28,8 +27,42 @@ public class ClienteController {
     }
 
     @PostMapping("/guardar")
-    public String guardar(@ModelAttribute Cliente cliente) {
+    public String guardar(@ModelAttribute Cliente cliente, Model model) {
+
+        boolean duplicada;
+
+        if (cliente.getIdCliente() == null) {
+            duplicada = clienteService.identificacionExiste(
+                    cliente.getIdentificacion());
+        } else {
+            duplicada = clienteService.identificacionExisteEnOtroCliente(
+                    cliente.getIdentificacion(),
+                    cliente.getIdCliente());
+        }
+
+        if (duplicada) {
+            model.addAttribute("cliente", cliente);
+            model.addAttribute("error",
+                    "Ya existe un cliente con esa identificación.");
+
+            return "clientes/formulario";
+        }
+
+        if (cliente.getIdCliente() == null) {
+            cliente.setActivo(true);
+        } else {
+            Cliente existente = clienteService.buscarCliente(
+                    cliente.getIdCliente());
+
+            if (existente == null) {
+                return "redirect:/clientes";
+            }
+
+            cliente.setActivo(existente.getActivo());
+        }
+
         clienteService.guardarCliente(cliente);
+
         return "redirect:/clientes";
     }
 
@@ -45,11 +78,16 @@ public class ClienteController {
         return "clientes/formulario";
     }
 
-    @PostMapping("/eliminar/{id}")
-    public String eliminar(@PathVariable Long id) {
-        if (clienteService.buscarCliente(id) != null) {
-            clienteService.eliminarCliente(id);
+    @PostMapping("/desactivar/{id}")
+    public String desactivar(@PathVariable Long id) {
+
+        Cliente cliente = clienteService.buscarCliente(id);
+
+        if (cliente != null) {
+            clienteService.desactivarCliente(id);
         }
+
         return "redirect:/clientes";
     }
+
 }
