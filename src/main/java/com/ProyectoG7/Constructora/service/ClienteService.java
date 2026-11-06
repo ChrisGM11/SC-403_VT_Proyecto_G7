@@ -19,6 +19,18 @@ public class ClienteService {
     }
 
     @Transactional(readOnly = true)
+    public List<Cliente> buscarClientes(String texto) {
+
+        if (texto == null || texto.isBlank()) {
+            return clienteRepository.findAll();
+        }
+
+        return clienteRepository
+                .findByNombreContainingIgnoreCaseOrIdentificacionContainingIgnoreCase(
+                        texto, texto);
+    }
+
+    @Transactional(readOnly = true)
     public Cliente buscarCliente(Long id) {
         return clienteRepository.findById(id).orElse(null);
     }

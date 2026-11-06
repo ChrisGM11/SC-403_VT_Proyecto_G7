@@ -1,4 +1,3 @@
-
 package com.ProyectoG7.Constructora.service;
 
 import com.ProyectoG7.Constructora.domain.Obra;
@@ -22,6 +21,11 @@ public class ObraService {
     @Transactional(readOnly = true)
     public Obra buscarObra(Long id) {
         return obraRepository.findById(id).orElse(null);
+    }
+
+    @Transactional(readOnly = true)
+    public boolean clienteTieneObras(Long idCliente) {
+        return obraRepository.existsByCliente_IdCliente(idCliente);
     }
 
     @Transactional

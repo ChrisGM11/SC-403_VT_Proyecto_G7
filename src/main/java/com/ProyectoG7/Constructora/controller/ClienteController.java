@@ -15,8 +15,15 @@ public class ClienteController {
     private final ClienteService clienteService;
 
     @GetMapping
-    public String listar(Model model) {
-        model.addAttribute("clientes", clienteService.listarClientes());
+    public String listar(
+            @RequestParam(required = false) String buscar,
+            Model model) {
+
+        model.addAttribute("clientes",
+                clienteService.buscarClientes(buscar));
+
+        model.addAttribute("buscar", buscar);
+
         return "clientes/listado";
     }
 
