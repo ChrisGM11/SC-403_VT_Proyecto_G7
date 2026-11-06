@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/plantilla :: head}">
+    <title>Material</title>
+</head>
+<body>
+    <header th:replace="~{layout/plantilla :: header}"></header>
+
+    <div class="container mt-4">
+        <div class="card bg-dark text-white">
+            <div class="card-header">
+                <h4 class="mb-0"
+                    th:text="${material.idMaterial == null} ? 'Nuevo Material' : 'Modificar Material'">
+                    Material
+                </h4>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/material/guardar}" th:object="${material}" method="post">
+
+                    <input type="hidden" th:field="*{idMaterial}">
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="codigo" class="form-label">Código</label>
+                            <input type="text" id="codigo" class="form-control"
+                                   th:field="*{codigo}" maxlength="50" required>
+                        </div>
+
+                        <div class="col-md-8 mb-3">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" id="nombre" class="form-control"
+                                   th:field="*{nombre}" maxlength="150" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="unidad" class="form-label">Unidad</label>
+                            <input type="text" id="unidad" class="form-control"
+                                   th:field="*{unidad}" maxlength="30">
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label for="precioReferencia" class="form-label">Precio de referencia</label>
+                            <input type="number" id="precioReferencia" class="form-control"
+                                   th:field="*{precioReferencia}" step="0.01" min="0">
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label for="rutaImagen" class="form-label">Ruta de imagen</label>
+                            <input type="text" id="rutaImagen" class="form-control"
+                                   th:field="*{rutaImagen}" maxlength="255">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="cantidadDisponible" class="form-label">Cantidad disponible</label>
+                            <input type="number" id="cantidadDisponible" class="form-control"
+                                   th:field="*{cantidadDisponible}" min="0">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="existenciaMinima" class="form-label">Existencia mínima</label>
+                            <input type="number" id="existenciaMinima" class="form-control"
+                                   th:field="*{existenciaMinima}" min="0">
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Guardar
+                        </button>
+                        <a th:href="@{/material/listado}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>

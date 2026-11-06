@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/plantilla :: head}">
+    <title>Alertas de Inventario</title>
+</head>
+<body>
+    <header th:replace="~{layout/plantilla :: header}"></header>
+
+    <div class="container mt-4">
+        <div class="card bg-dark text-white border-danger">
+            <div class="card-header bg-danger d-flex justify-content-between align-items-center">
+                <h4 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Materiales Bajo Stock Mínimo</h4>
+                <a th:href="@{/material/listado}" class="btn btn-light btn-sm">Volver al Inventario</a>
+            </div>
+            <div class="card-body">
+                <table class="table table-dark table-striped">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Material</th>
+                            <th>Stock Actual</th>
+                            <th>Mínimo Requerido</th>
+                            <th>Faltante</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="material : ${materiales}">
+                            <td th:text="${material.codigo}">MAT-003</td>
+                            <td th:text="${material.nombre}">Varilla</td>
+                            <td class="text-danger fw-bold" th:text="${material.cantidadDisponible}">15</td>
+                            <td th:text="${material.existenciaMinima}">60</td>
+                            <td th:text="${(material.existenciaMinima ?: 0) - (material.cantidadDisponible ?: 0)}">45</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(materiales)}">
+                            <td colspan="5" class="text-center text-success">
+                                Todos los materiales cuentan con stock suficiente.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+
+    <!-- Fragmento #1: Head -->
+    <head th:fragment="head">
+        <title>Sistemas de Constructora</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <link rel="icon" type="image/png" sizes="16x16" th:href="@{/fav/favicon-16x16.png}"/>
+        <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+        <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+        <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+        <script th:src="@{/js/rutinas.js}"></script>
+        <style>
+            body {
+                background-color: #121824;
+                color: #fff;
+            }
+            .login-card {
+                background-color: #1e2530;
+                border: 1px solid #2a3447;
+                border-radius: 12px;
+                padding: 40px;
+                width: 100%;
+                max-width: 450px;
+            }
+            .form-control {
+                background-color: #121824;
+                border: 1px solid #2a3447;
+                color: #fff;
+            }
+            .form-control:focus {
+                background-color: #121824;
+                color: #fff;
+                border-color: #0d6efd;
+                box-shadow: none;
+            }
+        </style>
+    </head>
+
+    <!-- Fragmento #2: Menú adaptado a los roles de la pagina -->
+    <header th:fragment="header" class="header d-print-none">
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark px-3">
+            <div class="container-fluid">
+                <a th:href="@{/principal}" class="navbar-brand">
+                    <i class="fa-solid fa-hard-hat text-warning me-2"></i> Sistemas de Constructora
+                </a>
+                <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+
+                    <!-- Menú adaptado segun el rol como dice la historia de usuario 3 -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link active" th:href="@{/principal}"><i class="fa-solid fa-house me-1"></i> Inicio</a>
+                        </li>
+
+                        <!-- ADMIN -->
+                        <li class="nav-item dropdown" th:if="${session.usuarioLogueado != null and session.usuarioLogueado.rol?.nombre == 'ADMIN'}">
+                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
+                                <i class="fa-solid fa-user-gear me-1"></i> Administración
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/usuario/listado}">
+                                        Gestionar Usuarios
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/clientes/listado}">
+                                        Clientes
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/obras/listado}">
+                                        Proyectos / Obras
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/layout}">
+                                        Proveedores
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        Cotizaciones
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- 2. ingeniero o maestro de obras -->
+                        <th:block th:if="${session.usuarioLogueado != null and session.usuarioLogueado.rol?.nombre == 'INGENIERO'}">
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-helmet-safety me-1"></i> Mis Obras</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-cart-flatbed me-1"></i> Pedir Materiales</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-chart-line me-1"></i> Registrar Avances</a></li>
+                        </th:block>
+
+                        <!-- bodeguero -->
+                        <th:block th:if="${session.usuarioLogueado != null and session.usuarioLogueado.rol?.nombre == 'BODEGUERO'}">
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-boxes-stacked me-1"></i> Inventario</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-clipboard-check me-1"></i> Despachar Solicitudes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-bag-shopping me-1"></i> Compras Recibidas</a></li>
+                        </th:block>
+
+                        <!-- cliente -->
+                        <th:block th:if="${session.usuarioLogueado != null and session.usuarioLogueado.rol.nombre == 'CLIENTE'}">
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-building me-1"></i> Estado de mi Obra</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-timeline me-1"></i> Avances y Galería</a></li>
+                        </th:block>
+                    </ul>
+
+                    <!-- Botón de cerrar sesión y selector de Idioma -->
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item dropdown me-3">
+                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Idioma</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" th:href="@{/(lang=es)}">Español</a></li>
+                                <li><a class="dropdown-item" th:href="@{/(lang=en)}">English</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item" th:if="${session.usuarioLogueado != null}">
+                            <a class="btn btn-outline-danger btn-sm" th:href="@{/logout}">
+                                <i class="fa-solid fa-right-from-bracket"></i> Salir
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Fragmento #3: Footer -->
+    <footer th:fragment="footer" class="p-3 mt-5 bg-dark text-white text-center d-print-none border-top border-secondary">
+        <p class="mb-0 text-muted small">Sistemas de Constructora &COPY; 2026</p>
+    </footer>
+
+    <!-- Fragmento #4: mensajes -->
+    <section th:fragment="mostrarToast">
+        <div aria-live="polite" aria-atomic="true" class="position-fixed top-50 start-50 translate-middle" style="z-index: 1080;">                
+            <div th:if="${error}" class="toast show" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true">
+                <div class="toast-header text-white bg-danger">
+                    <i class="fa-solid fa-bomb"></i> <strong class="me-auto"> Error</strong>
+                </div>
+                <div class="toast-body bg-dark text-white">
+                    <p>[[${error}]]</p>
+                    <div class="mt-2 pt-2 border-top text-center">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="toast">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+            <div th:if="${todoOK}" class="toast show" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="true">
+                <div class="toast-header text-white bg-success">
+                    <i class="fa-solid fa-square-check"></i> <strong class="me-auto"> Atención</strong>
+                </div>
+                <div class="toast-body bg-dark text-white">
+                    <p>[[${todoOK}]]</p>
+                    <div class="mt-2 pt-2 border-top text-center">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="toast">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fragmento #5: confirmar eliminar -->
+    <section th:fragment="confirmarEliminar(accionEliminar, nombreId)">
+        <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content bg-dark text-white border-secondary">
+                    <form th:action="${accionEliminar}" method="post">
+                        <input type="hidden" th:attr="name=${nombreId}" id="modalId"/>
+                        <div class="modal-header bg-warning text-dark">
+                            <h5 class="modal-title" id="modalLabel"><i class="fa-solid fa-circle-exclamation"></i> Confirmar Acción</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>¿Está seguro de que desea eliminar o desactivar este registro <span id="modalDescripcion"></span>?</p>
+                        </div>
+                        <div class="modal-footer border-secondary">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fa-solid fa-trash"></i> Sí, eliminar
+                            </button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                <i class="fa-solid fa-xmark"></i> Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</html>
