@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/plantilla :: head}">
+    <title>Inventario de Materiales</title>
+</head>
+<body>
+    <header th:replace="~{layout/plantilla :: header}"></header>
+
+    <div class="container mt-4">
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card bg-dark text-white border-danger">
+                    <div class="card-body">
+                        <h5 class="card-title text-danger">Alertas de Inventario</h5>
+                        <h2 th:text="${totalAlertas != null ? totalAlertas : 0}">0</h2>
+                        <a th:href="@{/material/alertas}" class="text-white text-decoration-none">
+                            Ver Alertas de Materiales <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-dark text-white">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Inventario</h4>
+                <a th:href="@{/material/nuevo}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Añadir Material
+                </a>
+            </div>
+            <div class="card-body">
+                <table class="table table-dark table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Material</th>
+                            <th>Unidad</th>
+                            <th>Cantidad</th>
+                            <th>Alertas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="material : ${materiales}">
+                            <td th:text="${material.codigo}">MAT-001</td>
+                            <td th:text="${material.nombre}">Cemento</td>
+                            <td th:text="${material.unidad}">saco</td>
+                            <td th:text="${material.cantidadDisponible}">15</td>
+                            <td>
+                                <span th:if="${(material.cantidadDisponible ?: 0) < (material.existenciaMinima ?: 0)}"
+                                      class="badge bg-danger">Bajo Stock</span>
+                                <span th:unless="${(material.cantidadDisponible ?: 0) < (material.existenciaMinima ?: 0)}"
+                                      class="badge bg-success">Stock Suficiente</span>
+                            </td>
+                            <td>
+                                <a th:href="@{/material/modificar/{id}(id=${material.idMaterial})}"
+                                   class="btn btn-secondary btn-sm">Editar</a>
+                                <a th:href="@{/material/eliminar/{id}(id=${material.idMaterial})}"
+                                   class="btn btn-danger btn-sm">Eliminar</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(materiales)}">
+                            <td colspan="6" class="text-center">No hay materiales registrados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>
