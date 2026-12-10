@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Avances de obra</title>
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    </head>
+
+    <body class="bg-dark text-white">
+
+        <div class="container mt-5">
+
+            <h2>Avances de obra</h2>
+            <h4 th:text="${obra.nombre}"></h4>
+
+            <div th:if="${error}" class="alert alert-danger"
+                 th:text="${error}">
+            </div>
+
+            <form th:action="@{/obras/avances/guardar}"
+                  method="post" enctype="multipart/form-data"
+                  class="mb-4">
+
+                <input type="hidden" name="idObra"
+                       th:value="${obra.idObra}">
+
+                <div class="mb-3">
+                    <label class="form-label text-white">
+                        Descripción del avance
+                    </label>
+
+                    <textarea name="descripcion"
+                              class="form-control"
+                              maxlength="500"
+                              rows="3" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-white">
+                        Porcentaje de avance
+                    </label>
+
+                    <input type="number" name="porcentaje"
+                           class="form-control"
+                           min="0" max="100" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label text-white">
+                        Fotografía del avance
+                    </label>
+
+                    <input type="file" name="imagen"
+                           class="form-control"
+                           accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Registrar avance
+                </button>
+
+            </form>
+
+            <h3>Historial de avances</h3>
+
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Descripción</th>
+                        <th>Porcentaje</th>
+                        <th>Responsable</th>
+                        <th>Fotografía</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="a : ${avances}">
+                        <td th:text="${#temporals.format(
+                            a.fechaRegistro, 'dd/MM/yyyy HH:mm')}">
+                        </td>
+                        <td th:text="${a.descripcion}"></td>
+                        <td th:text="${a.porcentaje + '%'}"></td>
+                        <td th:text="${a.usuario.nombre}"></td>
+
+                        <td>
+                            <a th:if="${a.rutaImagen != null}"
+                               th:href="${a.rutaImagen}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                <img th:src="${a.rutaImagen}"
+                                     alt="Fotografía del avance"
+                                     width="100" class="rounded">
+                            </a>
+
+                            <span th:if="${a.rutaImagen == null}">
+                                Sin fotografía
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p th:if="${#lists.isEmpty(avances)}">
+                No hay avances registrados.
+            </p>
+
+            <a th:href="@{/obras}" class="btn btn-outline-light">
+                Volver
+            </a>
+
+        </div>
+
+    </body>
+</html>

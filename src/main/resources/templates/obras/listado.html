@@ -46,6 +46,19 @@
                                class="btn btn-warning btn-sm">
                                 Cambiar estado
                             </a>
+
+                            <a th:if="${session.usuarioLogueado != null and
+                               session.usuarioLogueado.rol.nombre == 'ADMIN'}"
+                               th:href="@{/obras/personal/{id}(id=${obra.idObra})}"
+                               class="btn btn-info btn-sm">
+                                Personal
+                            </a>
+                            <a th:if="${session.usuarioLogueado != null and
+                               session.usuarioLogueado.rol.nombre == 'INGENIERO'}"
+                               th:href="@{/obras/avances/{id}(id=${obra.idObra})}"
+                               class="btn btn-success btn-sm">
+                                Avances
+                            </a>
                         </td>
                     </tr>
                 </tbody>

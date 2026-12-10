@@ -31,7 +31,6 @@
                                 <tr>
                                     <th>#</th>
                                     <th>Nombre</th>
-                                    <th>Apellidos</th>
                                     <th>Correo</th>
                                     <th>Rol</th>
                                     <th>Activo</th>
@@ -42,7 +41,6 @@
                                 <tr th:each="u, contador : ${usuarios}">
                                     <td th:text="${contador.count}"></td>
                                     <td th:text="${u.nombre}"></td>
-                                    <td th:text="${u.apellidos}"></td>
                                     <td th:text="${u.correo}"></td>
                                     <td>
                                         <span class="badge bg-info text-dark" th:text="${u.rol != null ? u.rol.nombre : 'Sin Rol'}"></span>

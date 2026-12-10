@@ -8,6 +8,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import com.ProyectoG7.Constructora.domain.Usuario;
+import com.ProyectoG7.Constructora.service.ObraPersonalService;
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequiredArgsConstructor
@@ -16,22 +19,47 @@ public class ObraController {
 
     private final ObraService obraService;
     private final ClienteService clienteService;
+    private final ObraPersonalService obraPersonalService;
 
-    @GetMapping
-    public String listar(Model model) {
-        model.addAttribute("obras", obraService.listarObras());
+    @GetMapping({"", "/listado"})
+    public String listar(Model model, HttpSession session) {
+        Usuario usuario = (Usuario) session.getAttribute("usuarioLogueado");
+        if (usuario == null || usuario.getRol() == null) {
+            return "redirect:/";
+        }
+        if ("ADMIN".equals(usuario.getRol().getNombre())) {
+            model.addAttribute("obras", obraService.listarObras());
+        } else if ("INGENIERO".equals(usuario.getRol().getNombre())) {
+            var obras = obraPersonalService
+                    .listarPorUsuario(usuario.getIdUsuario())
+                    .stream()
+                    .map(personal -> personal.getObra())
+                    .toList();
+            model.addAttribute("obras", obras);
+        } else {
+            return "redirect:/principal";
+        }
         return "obras/listado";
     }
 
     @GetMapping("/nueva")
-    public String nueva(Model model) {
+    public String nueva(Model model, HttpSession session) {
+
+        if (!esAdministrador(session)) {
+            return "redirect:/obras";
+        }
+
         model.addAttribute("obra", new Obra());
         model.addAttribute("clientes", clienteService.listarClientes());
         return "obras/formulario";
     }
 
     @PostMapping("/guardar")
-    public String guardar(@ModelAttribute Obra obra) {
+    public String guardar(@ModelAttribute Obra obra, HttpSession session) {
+
+        if (!esAdministrador(session)) {
+            return "redirect:/obras";
+        }
 
         if (obra.getCliente() == null
                 || obra.getCliente().getIdCliente() == null) {
@@ -60,7 +88,7 @@ public class ObraController {
             return "redirect:/obras/nueva";
         }
 
-// Toda obra nueva inicia en Planificación
+        // Toda obra nueva inicia en Planificación
         obra.setEstado("Planificación");
         obraService.guardarObra(obra);
 
@@ -68,7 +96,12 @@ public class ObraController {
     }
 
     @GetMapping("/estado/{id}")
-    public String editarEstado(@PathVariable Long id, Model model) {
+    public String editarEstado(@PathVariable Long id, Model model,
+            HttpSession session) {
+
+        if (!puedeAcceder(id, session)) {
+            return "redirect:/obras";
+        }
 
         Obra obra = obraService.buscarObra(id);
 
@@ -83,7 +116,11 @@ public class ObraController {
 
     @PostMapping("/estado/guardar")
     public String guardarEstado(@RequestParam Long idObra,
-            @RequestParam String estado) {
+            @RequestParam String estado, HttpSession session) {
+
+        if (!puedeAcceder(idObra, session)) {
+            return "redirect:/obras";
+        }
 
         Obra obra = obraService.buscarObra(idObra);
 
@@ -104,4 +141,32 @@ public class ObraController {
         return "redirect:/obras";
     }
 
+    private boolean puedeAcceder(Long idObra, HttpSession session) {
+
+        Usuario usuario = (Usuario) session.getAttribute("usuarioLogueado");
+
+        if (usuario == null || usuario.getRol() == null) {
+            return false;
+        }
+
+        if ("ADMIN".equals(usuario.getRol().getNombre())) {
+            return true;
+        }
+
+        if ("INGENIERO".equals(usuario.getRol().getNombre())) {
+            return obraPersonalService.listarPorUsuario(usuario.getIdUsuario())
+                    .stream()
+                    .anyMatch(p -> p.getObra().getIdObra().equals(idObra));
+        }
+
+        return false;
+    }
+
+    private boolean esAdministrador(HttpSession session) {
+        Usuario usuario = (Usuario) session.getAttribute("usuarioLogueado");
+
+        return usuario != null
+                && usuario.getRol() != null
+                && "ADMIN".equals(usuario.getRol().getNombre());
+    }
 }

@@ -126,7 +126,7 @@ WHERE NOT EXISTS (
     SELECT 1 FROM material WHERE codigo = 'MAT-005'
 );
 
--- 4. TABLA DE CLIENTES (MILTON)
+-- 4. TABLA DE CLIENTES
 
 CREATE TABLE IF NOT EXISTS clientes (
     id_cliente BIGINT NOT NULL AUTO_INCREMENT,
@@ -139,7 +139,7 @@ CREATE TABLE IF NOT EXISTS clientes (
     PRIMARY KEY (id_cliente)
 ) ENGINE=InnoDB;
 
--- 5. TABLA DE OBRAS (MILTON)
+-- 5. TABLA DE OBRAS
 
 CREATE TABLE IF NOT EXISTS obras (
     id_obra BIGINT NOT NULL AUTO_INCREMENT,
@@ -156,3 +156,35 @@ CREATE TABLE IF NOT EXISTS obras (
         FOREIGN KEY (id_cliente)
         REFERENCES clientes(id_cliente)
 ) ENGINE=InnoDB;
+
+-- 6. TABLA DE ASIGNACION DE PERSONAL
+
+CREATE TABLE IF NOT EXISTS obra_personal (
+    id_asignacion BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id_obra BIGINT NOT NULL,
+    id_usuario INT NOT NULL,
+    FOREIGN KEY (id_obra) REFERENCES obras(id_obra),
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id),
+    UNIQUE (id_obra, id_usuario)
+);
+
+-- 7. TABLA DE AVANCES DE OBRA
+
+CREATE TABLE IF NOT EXISTS avance_obra (
+    id_avance BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id_obra BIGINT NOT NULL,
+    id_usuario INT NOT NULL,
+    descripcion VARCHAR(500) NOT NULL,
+    porcentaje INT NOT NULL,
+    fecha_registro DATETIME NOT NULL,
+    ruta_imagen VARCHAR(500),
+    FOREIGN KEY (id_obra) REFERENCES obras(id_obra),
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id),
+    CHECK (porcentaje BETWEEN 0 AND 100)
+);
+
+-- RELACION ENTRE CLIENTES Y USUARIOS
+
+ALTER TABLE clientes
+ADD COLUMN id_usuario INT UNIQUE,
+ADD FOREIGN KEY (id_usuario) REFERENCES usuarios(id);

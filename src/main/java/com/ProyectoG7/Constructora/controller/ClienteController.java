@@ -14,7 +14,7 @@ public class ClienteController {
 
     private final ClienteService clienteService;
 
-    @GetMapping
+    @GetMapping({"", "/listado"})
     public String listar(
             @RequestParam(required = false) String buscar,
             Model model) {
@@ -66,6 +66,7 @@ public class ClienteController {
             }
 
             cliente.setActivo(existente.getActivo());
+            cliente.setUsuario(existente.getUsuario());
         }
 
         clienteService.guardarCliente(cliente);
