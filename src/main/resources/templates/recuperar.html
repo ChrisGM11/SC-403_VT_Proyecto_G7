@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/plantilla :: head}"></head>
+<body>
+<header th:replace="~{layout/plantilla :: header}"></header>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-2" th:text="#{recuperar.titulo}">Recuperar contraseña</h1>
+
+                    <div class="alert alert-success" th:if="${enviado}" th:text="#{recuperar.confirmacion}"></div>
+
+                    <div th:unless="${enviado}">
+                        <p class="text-muted small" th:text="#{recuperar.instrucciones}"></p>
+                        <form th:action="@{/recuperar}" method="post">
+                            <div class="mb-3">
+                                <label for="correo" class="form-label" th:text="#{recuperar.correo}">Correo</label>
+                                <input type="email" class="form-control" id="correo" name="correo" required autofocus>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100" th:text="#{recuperar.enviar}">Enviar enlace</button>
+                        </form>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <a th:href="@{/login}" th:text="#{recuperar.volver}">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/plantilla :: head}"></head>
+<body>
+<header th:replace="~{layout/plantilla :: header}"></header>
+
+<main class="container py-5 text-center">
+    <i class="fa-solid fa-ban text-danger display-3 mb-3"></i>
+    <h1 class="h3">403 – <span th:text="#{acceso.titulo}">Acceso denegado</span></h1>
+    <p class="text-muted" th:text="#{acceso.mensaje}">No tiene permisos.</p>
+    <a class="btn btn-primary" th:href="@{/login}" th:text="#{acceso.volver}">Volver al inicio</a>
+</main>
+
+<footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>
