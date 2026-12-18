@@ -183,3 +183,73 @@ CREATE TABLE IF NOT EXISTS entrada_material (
     PRIMARY KEY (id_entrada),
     CONSTRAINT fk_entrada_material FOREIGN KEY (id_material) REFERENCES material(id_material)
 ) ENGINE=InnoDB;
+
+use constructura_db;
+-- Usuario de prueba con rol INGENIERO (Para probar HU-12: Pedir Materiales)
+INSERT INTO usuarios (nombre, correo, contrasena, estado, rol_id)
+SELECT 'Ingeniero Prueba', 'ingeniero@constructora.com', '123456', TRUE, id
+FROM roles
+WHERE nombre = 'INGENIERO'
+AND NOT EXISTS (
+    SELECT 1 FROM usuarios WHERE correo = 'ingeniero@constructora.com'
+);
+
+-- Usuario de prueba con rol BODEGUERO (Para probar HU-13: Despachar y HU-14: Compras)
+INSERT INTO usuarios (nombre, correo, contrasena, estado, rol_id)
+SELECT 'Bodeguero Prueba', 'bodeguero@constructora.com', '123456', TRUE, id
+FROM roles
+WHERE nombre = 'BODEGUERO'
+AND NOT EXISTS (
+    SELECT 1 FROM usuarios WHERE correo = 'bodeguero@constructora.com'
+);
+
+USE constructora_db;
+
+-- 1. Crear un cliente de prueba (requisito obligatorio porque obras tiene llave foránea a clientes)
+INSERT INTO clientes (nombre, identificacion, activo, telefono, correo, direccion)
+SELECT 'Constructora Horizonte S.A.', '3-101-123456', TRUE, '2222-3333', 'contacto@horizonte.cr', 'San José, Costa Rica'
+WHERE NOT EXISTS (
+    SELECT 1 FROM clientes WHERE identificacion = '3-101-123456'
+);
+
+-- 2. Crear dos obras de prueba con presupuesto para probar HU-12 y el reporte HU-20
+INSERT INTO obras (nombre, ubicacion, fecha_inicio, fecha_fin_estimada, estado, presupuesto, ingeniero, id_cliente)
+SELECT 'Torre Empresarial Escazú', 'Escazú, San José', '2026-01-15', '2026-12-20', 'EN_PROGRESO', 5000000.00, 'Ingeniero Prueba', id_cliente
+FROM clientes
+WHERE identificacion = '3-101-123456'
+AND NOT EXISTS (
+    SELECT 1 FROM obras WHERE nombre = 'Torre Empresarial Escazú'
+);
+
+INSERT INTO obras (nombre, ubicacion, fecha_inicio, fecha_fin_estimada, estado, presupuesto, ingeniero, id_cliente)
+SELECT 'Residencial Los Robles', 'Cartago Centro', '2026-02-01', '2026-10-30', 'EN_PROGRESO', 2500000.00, 'Ingeniero Prueba', id_cliente
+FROM clientes
+WHERE identificacion = '3-101-123456'
+AND NOT EXISTS (
+    SELECT 1 FROM obras WHERE nombre = 'Residencial Los Robles'
+);
+
+-- HU-16: datos generales de cada cotización
+
+CREATE TABLE IF NOT EXISTS cotizaciones (
+    id_cotizacion BIGINT AUTO_INCREMENT PRIMARY KEY,
+    fecha_creacion DATE NOT NULL,
+    estado VARCHAR(30) NOT NULL,
+    total DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+    id_cliente BIGINT NOT NULL,
+    id_obra BIGINT NULL,
+    FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
+    FOREIGN KEY (id_obra) REFERENCES obras(id_obra)
+) ENGINE=InnoDB;
+
+-- HU-16: partidas incluidas en cada cotización
+
+CREATE TABLE IF NOT EXISTS detalle_cotizacion (
+    id_detalle BIGINT AUTO_INCREMENT PRIMARY KEY,
+    descripcion VARCHAR(250) NOT NULL,
+    cantidad INT NOT NULL,
+    precio_unitario DECIMAL(12,2) NOT NULL,
+    id_cotizacion BIGINT NOT NULL,
+    FOREIGN KEY (id_cotizacion)
+        REFERENCES cotizaciones(id_cotizacion)
+) ENGINE=InnoDB;

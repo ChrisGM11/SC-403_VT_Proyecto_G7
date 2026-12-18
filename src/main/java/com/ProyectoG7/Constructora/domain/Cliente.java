@@ -23,4 +23,8 @@ public class Cliente {
     private String telefono;
     private String correo;
     private String direccion;
+
+    @OneToOne
+    @JoinColumn(name = "id_usuario", unique = true)
+    private Usuario usuario;
 }

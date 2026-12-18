@@ -24,7 +24,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
-    private final RolService rolService;
+    private final RolService rolService;https://github.com/ChrisGM11/SC-403_VT_Proyecto_G7/pull/2/conflict?name=src%252Fmain%252Fjava%252Fcom%252FProyectoG7%252FConstructora%252Fcontroller%252FUsuarioController.java&base_oid=8f40430bae966659ab0ed22f3e2f65e6e79ca91f&head_oid=4e5c6e657ca66f1ef9275ffe0ec7b69ef4a9f2f6
     private final MessageSource messageSource;
 
     @GetMapping("/listado")

@@ -87,6 +87,10 @@
                                     </a>
                                 </li>
                                 <li>
+                                    <a class="dropdown-item" th:href="@{/cotizaciones}">
+                                        Cotizaciones
+                                    </a>
+                                </li>
                                     <a class="dropdown-item" href="#">
                                         Cotizaciones
                                     </a>
@@ -111,6 +115,8 @@
 
                         <!-- 2. ingeniero o maestro de obras -->
                         <th:block th:if="${session.usuarioLogueado != null and session.usuarioLogueado.rol?.nombre == 'INGENIERO'}">
+                            <li class="nav-item"><a class="nav-link" th:href="@{/obras}"><i class="fa-solid fa-helmet-safety me-1"></i> Mis Obras </a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-cart-flatbed me-1"></i> Pedir Materiales</a></li>
                             <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-helmet-safety me-1"></i> Mis Obras</a></li>
                             <li class="nav-item"><a class="nav-link" th:href="@{/solicitudes/listado}"><i class="fa-solid fa-cart-flatbed me-1"></i> Pedir Materiales</a></li>
                             <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-chart-line me-1"></i> Registrar Avances</a></li>
@@ -119,12 +125,32 @@
                         <!-- bodeguero -->
                         <th:block th:if="${session.usuarioLogueado != null and session.usuarioLogueado.rol?.nombre == 'BODEGUERO'}">
                             <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-boxes-stacked me-1"></i> Inventario</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-clipboard-check me-1"></i> Despachar Solicitudes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-bag-shopping me-1"></i> Compras Recibidas</a></li>
                             <li class="nav-item"><a class="nav-link" th:href="@{/solicitudes/listado}"><i class="fa-solid fa-clipboard-check me-1"></i> Despachar Solicitudes</a></li>
                             <li class="nav-item"><a class="nav-link" th:href="@{/entradasMaterial/listado}"><i class="fa-solid fa-bag-shopping me-1"></i> Compras Recibidas</a></li>
                         </th:block>
 
                         <!-- cliente -->
                         <th:block th:if="${session.usuarioLogueado != null and session.usuarioLogueado.rol.nombre == 'CLIENTE'}">
+                            <li class="nav-item"> <a class="nav-link" th:href="@{/cliente/obras}"> <i class="fa-solid fa-building me-1"></i>Mis Obras</a></li>
+                        </th:block>
+
+                        <!-- Botón de cerrar sesión y selector de Idioma -->
+                        <ul class="navbar-nav align-items-center">
+                            <li class="nav-item dropdown me-3">
+                                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Idioma</a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li><a class="dropdown-item" th:href="@{/(lang=es)}">Español</a></li>
+                                    <li><a class="dropdown-item" th:href="@{/(lang=en)}">English</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item" th:if="${session.usuarioLogueado != null}">
+                                <a class="btn btn-outline-danger btn-sm" th:href="@{/logout}">
+                                    <i class="fa-solid fa-right-from-bracket"></i> Salir
+                                </a>
+                            </li>
+                        </ul>
                             <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-building me-1"></i> Estado de mi Obra</a></li>
                             <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-timeline me-1"></i> Avances y Galería</a></li>
                         </th:block>

@@ -1,7 +1,9 @@
 package com.ProyectoG7.Constructora.controller;
 
 import com.ProyectoG7.Constructora.domain.Cliente;
+import com.ProyectoG7.Constructora.domain.Usuario;
 import com.ProyectoG7.Constructora.service.ClienteService;
+import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,27 +16,50 @@ public class ClienteController {
 
     private final ClienteService clienteService;
 
-    @GetMapping
+    private boolean esAdministrador(HttpSession session) {
+        Usuario usuario = (Usuario) session.getAttribute("usuarioLogueado");
+
+        return usuario != null
+                && usuario.getRol() != null
+                && "ADMIN".equals(usuario.getRol().getNombre());
+    }
+
+    @GetMapping({"", "/listado"})
     public String listar(
             @RequestParam(required = false) String buscar,
-            Model model) {
+            Model model,
+            HttpSession session) {
+
+        if (!esAdministrador(session)) {
+            return "redirect:/principal";
+        }
 
         model.addAttribute("clientes",
                 clienteService.buscarClientes(buscar));
-
         model.addAttribute("buscar", buscar);
 
         return "clientes/listado";
     }
 
     @GetMapping("/nuevo")
-    public String nuevo(Model model) {
+    public String nuevo(Model model, HttpSession session) {
+        if (!esAdministrador(session)) {
+            return "redirect:/principal";
+        }
+
         model.addAttribute("cliente", new Cliente());
         return "clientes/formulario";
     }
 
     @PostMapping("/guardar")
-    public String guardar(@ModelAttribute Cliente cliente, Model model) {
+    public String guardar(
+            @ModelAttribute Cliente cliente,
+            Model model,
+            HttpSession session) {
+
+        if (!esAdministrador(session)) {
+            return "redirect:/principal";
+        }
 
         boolean duplicada;
 
@@ -74,7 +99,15 @@ public class ClienteController {
     }
 
     @GetMapping("/editar/{id}")
-    public String editar(@PathVariable Long id, Model model) {
+    public String editar(
+            @PathVariable Long id,
+            Model model,
+            HttpSession session) {
+
+        if (!esAdministrador(session)) {
+            return "redirect:/principal";
+        }
+
         Cliente cliente = clienteService.buscarCliente(id);
 
         if (cliente == null) {
@@ -86,6 +119,13 @@ public class ClienteController {
     }
 
     @PostMapping("/desactivar/{id}")
+    public String desactivar(
+            @PathVariable Long id,
+            HttpSession session) {
+
+        if (!esAdministrador(session)) {
+            return "redirect:/principal";
+        }
     public String desactivar(@PathVariable Long id) {
 
         Cliente cliente = clienteService.buscarCliente(id);

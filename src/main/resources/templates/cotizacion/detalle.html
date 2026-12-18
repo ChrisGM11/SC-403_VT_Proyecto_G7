@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Detalle de cotización</title>
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    </head>
+
+    <body class="bg-dark text-white">
+        <div class="container mt-5">
+            <h2>Detalle de cotización</h2>
+
+            <div th:if="${mensaje}" class="alert alert-success"
+                 th:text="${mensaje}"></div>
+
+            <div th:if="${error}" class="alert alert-danger"
+                 th:text="${error}"></div>
+
+            <div class="card bg-secondary text-white my-4">
+                <div class="card-body">
+                    <p>
+                        <strong>Número:</strong>
+                        <span th:text="${cotizacion.idCotizacion}"></span>
+                    </p>
+                    <p>
+                        <strong>Fecha:</strong>
+                        <span th:text="${cotizacion.fechaCreacion}"></span>
+                    </p>
+                    <p>
+                        <strong>Cliente:</strong>
+                        <span th:text="${cotizacion.cliente.nombre}"></span>
+                    </p>
+                    <p>
+                        <strong>Correo:</strong>
+                        <span th:text="${cotizacion.cliente.correo}"></span>
+                    </p>
+                    <p>
+                        <strong>Obra:</strong>
+                        <span th:text="${cotizacion.obra != null
+                              ? cotizacion.obra.nombre
+                              : 'Sin obra asociada'}"></span>
+                    </p>
+                    <p>
+                        <strong>Estado:</strong>
+                        <span th:text="${cotizacion.estado}"></span>
+                    </p>
+                </div>
+            </div>
+
+            <h4>Partidas</h4>
+
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>Descripción</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="detalle : ${cotizacion.detalles}">
+                        <td th:text="${detalle.descripcion}"></td>
+                        <td th:text="${detalle.cantidad}"></td>
+                        <td th:text="${'₡' + detalle.precioUnitario}"></td>
+                        <td th:text="${'₡' + detalle.subTotal}"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 class="text-end">
+                Total:
+                <span th:text="${'₡' + cotizacion.total}"></span>
+            </h4>
+            <form th:action="@{/cotizaciones/{idCotizacion}/enviar(
+                  idCotizacion=${cotizacion.idCotizacion})}"
+                  method="post"
+                  class="d-inline">
+                <button type="submit" class="btn btn-primary mt-3">
+                    Enviar cotización por correo
+                </button>
+            </form>
+
+            <a th:href="@{/cotizaciones}" class="btn btn-secondary mt-3">
+                Volver al listado
+            </a>
+        </div>
+    </body>
+</html>
