@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Cambiar estado de obra</title>
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    </head>
+
+    <body class="bg-dark text-white">
+
+        <div class="container mt-5">
+
+            <h2 class="mb-4">Cambiar estado de obra</h2>
+
+            <div class="card bg-secondary text-white mb-4">
+                <div class="card-body">
+                    <h5 th:text="${obra.nombre}">Nombre de la obra</h5>
+                    <p>
+                        Estado actual:
+                        <strong th:text="${obra.estado}"></strong>
+                    </p>
+                </div>
+            </div>
+
+            <form th:action="@{/obras/estado/guardar}" method="post">
+
+                <input type="hidden"
+                       name="idObra"
+                       th:value="${obra.idObra}">
+
+                <div class="mb-3">
+                    <label class="form-label">Nuevo estado</label>
+                    <select name="estado" class="form-select" required>
+                        <option value="Planificación"
+                                th:selected="${obra.estado == 'Planificación'}">
+                            Planificación
+                        </option>
+
+                        <option value="En ejecución"
+                                th:selected="${obra.estado == 'En ejecución'}">
+                            En ejecución
+                        </option>
+
+                        <option value="Pausada"
+                                th:selected="${obra.estado == 'Pausada'}">
+                            Pausada
+                        </option>
+
+                        <option value="Finalizada"
+                                th:selected="${obra.estado == 'Finalizada'}">
+                            Finalizada
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Guardar estado
+                </button>
+
+                <a th:href="@{/obras}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+        </div>
+
+    </body>
+</html>

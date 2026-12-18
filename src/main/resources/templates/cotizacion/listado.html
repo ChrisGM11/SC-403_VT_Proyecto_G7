@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Cotizaciones</title>
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    </head>
+
+    <body class="bg-dark text-white">
+        <div class="container mt-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Cotizaciones</h2>
+                <a th:href="@{/cotizaciones/nueva}" class="btn btn-primary">
+                    Nueva cotización
+                </a>
+            </div>
+
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Obra</th>
+                        <th>Estado</th>
+                        <th>Total</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="cotizacion : ${cotizaciones}">
+                        <td th:text="${cotizacion.idCotizacion}"></td>
+                        <td th:text="${cotizacion.fechaCreacion}"></td>
+                        <td th:text="${cotizacion.cliente.nombre}"></td>
+                        <td th:text="${cotizacion.obra != null
+                                      ? cotizacion.obra.nombre
+                                      : 'Sin obra'}"></td>
+                        <td th:text="${cotizacion.estado}"></td>
+                        <td th:text="${'₡' + cotizacion.total}"></td>
+                        <td>
+                            <a th:href="@{/cotizaciones/{id}(id=${cotizacion.idCotizacion})}"
+                               class="btn btn-info btn-sm">
+                                Ver detalle
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p th:if="${#lists.isEmpty(cotizaciones)}"
+               class="text-center text-secondary">
+                No hay cotizaciones registradas.
+            </p>
+
+            <a th:href="@{/principal}" class="btn btn-secondary">
+                Volver
+            </a>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Registrar Obra</title>
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    </head>
+
+    <body class="bg-dark text-white">
+
+        <div class="container mt-5">
+
+            <h2 class="mb-4">Registrar nueva obra</h2>
+
+            <form th:action="@{/obras/guardar}"
+                  th:object="${obra}"
+                  method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre de la obra</label>
+                    <input type="text" th:field="*{nombre}"
+                           class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Cliente</label>
+                    <select th:field="*{cliente.idCliente}"
+                            class="form-select" required>
+                        <option value="">Seleccione un cliente</option>
+                        <option th:each="cliente : ${clientes}"
+                                th:value="${cliente.idCliente}"
+                                th:text="${cliente.nombre}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Ubicación</label>
+                    <input type="text" th:field="*{ubicacion}"
+                           class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fecha de inicio</label>
+                    <input type="date" th:field="*{fechaInicio}"
+                           class="form-control" required>
+                </div>
+
+
+                <div class="mb-3">
+                    <label class="form-label">Presupuesto (₡)</label>
+                    <input type="number"
+                           th:field="*{presupuesto}"
+                           class="form-control"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+
+                <div class="mb-3">
+                    <label class="form-label">Ingeniero a cargo</label>
+                    <input type="text"
+                           th:field="*{ingeniero}"
+                           class="form-control"
+                           required>
+                </div>
+
+
+
+                <div class="mb-3">
+                    <label class="form-label">Fecha estimada de finalización</label>
+                    <input type="date" th:field="*{fechaFinEstimada}"
+                           class="form-control" required>
+                </div>
+
+
+                <button type="submit" class="btn btn-success">
+                    Guardar obra
+                </button>
+
+                <a th:href="@{/obras}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+        <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    </body>
+</html>

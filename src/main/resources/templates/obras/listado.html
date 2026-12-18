@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Gestión de Obras</title>
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    </head>
+
+    <body class="bg-dark text-white">
+
+        <div class="container mt-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Gestión de Obras</h2>
+
+                <a th:href="@{/obras/nueva}" class="btn btn-primary">
+                    Nueva obra
+                </a>
+            </div>
+
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Cliente</th>
+                        <th>Ubicación</th>
+                        <th>Fecha de inicio</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="obra : ${obras}">
+                        <td th:text="${obra.idObra}"></td>
+                        <td th:text="${obra.nombre}"></td>
+                        <td th:text="${obra.cliente.nombre}"></td>
+                        <td th:text="${obra.ubicacion}"></td>
+                        <td th:text="${obra.fechaInicio}"></td>
+                        <td th:text="${obra.estado}"></td>
+                        <td>
+                            <a th:href="@{/obras/estado/{id}(id=${obra.idObra})}"
+                               class="btn btn-warning btn-sm">
+                                Cambiar estado
+                            </a>
+
+                            <a th:if="${session.usuarioLogueado != null and
+                               session.usuarioLogueado.rol.nombre == 'ADMIN'}"
+                               th:href="@{/obras/personal/{id}(id=${obra.idObra})}"
+                               class="btn btn-info btn-sm">
+                                Personal
+                            </a>
+                            <a th:if="${session.usuarioLogueado != null and
+                               session.usuarioLogueado.rol.nombre == 'INGENIERO'}"
+                               th:href="@{/obras/avances/{id}(id=${obra.idObra})}"
+                               class="btn btn-success btn-sm">
+                                Avances
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p th:if="${#lists.isEmpty(obras)}"
+               class="text-center text-secondary">
+                No hay obras registradas.
+            </p>
+
+            <a th:href="@{/clientes}" class="btn btn-outline-light">
+                Ver clientes
+            </a>
+
+        </div>
+
+        <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    </body>
+</html>

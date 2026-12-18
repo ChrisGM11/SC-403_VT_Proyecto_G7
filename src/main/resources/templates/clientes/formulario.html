@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Formulario de Cliente</title>
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    </head>
+
+    <body class="bg-dark text-white">
+
+        <div class="container mt-5">
+            <h2 class="mb-4">Datos del cliente</h2>
+
+            <div th:if="${error}" class="alert alert-danger"
+                 th:text="${error}">
+            </div>
+            
+            <form th:action="@{/clientes/guardar}"
+                  th:object="${cliente}"
+                  method="post">
+
+                <input type="hidden" th:field="*{idCliente}">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" th:field="*{nombre}"
+                           class="form-control" required>
+                </div>
+
+
+                <div class="mb-3">
+                    <label class="form-label">Cédula física o jurídica</label>
+                    <input type="text"
+                           th:field="*{identificacion}"
+                           class="form-control"
+                           maxlength="20"
+                           required>
+                </div>
+
+
+                <div class="mb-3">
+                    <label class="form-label">Teléfono</label>
+                    <input type="text" th:field="*{telefono}"
+                           class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Correo</label>
+                    <input type="email" th:field="*{correo}"
+                           class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Dirección</label>
+                    <input type="text" th:field="*{direccion}"
+                           class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Guardar cliente
+                </button>
+
+                <a th:href="@{/clientes}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </form>
+        </div>
+
+    </body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="https://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+        <!-- Header con el menú inteligente -->
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <!-- Mensajes flotantes Toast -->
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+
+        <div class="container mt-4">
+            <div class="row align-items-center mb-3">
+                <div class="col-md-9">
+                    <h2><i class="fa-solid fa-users-gear text-warning me-2"></i> Gestión de Usuarios</h2>
+                </div>
+                <div class="col-md-3 text-end">
+                    <a th:href="@{/usuario/nuevo}" class="btn btn-primary">
+                        <i class="fa-solid fa-user-plus me-1"></i> Nuevo Usuario
+                    </a>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-white border-secondary shadow">
+                <div class="card-body">
+                    <div th:if="${usuarios != null and !usuarios.empty}" class="table-responsive">
+                        <table class="table table-dark table-striped table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre</th>
+                                    <th>Correo</th>
+                                    <th>Rol</th>
+                                    <th>Activo</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="u, contador : ${usuarios}">
+                                    <td th:text="${contador.count}"></td>
+                                    <td th:text="${u.nombre}"></td>
+                                    <td th:text="${u.correo}"></td>
+                                    <td>
+                                        <span class="badge bg-info text-dark" th:text="${u.rol != null ? u.rol.nombre : 'Sin Rol'}"></span>
+                                    </td>
+                                    <td>
+                                        <span class="badge" th:classappend="${u.activo} ? 'bg-success' : 'bg-danger'"
+                                              th:text="${u.activo} ? 'Sí' : 'No'"></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a th:href="@{/usuario/modifica/{id}(id=${u.idUsuario})}" class="btn btn-warning btn-sm me-1" title="Modificar">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+                                        <a href="#" class="btn btn-danger btn-sm" title="Eliminar / Desactivar"
+                                           th:onclick="document.getElementById('modalId').value = [[${u.idUsuario}]]; document.getElementById('modalDescripcion').innerText = [[${u.nombre}]];"
+                                           data-bs-toggle="modal" data-bs-target="#confirmModal">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div th:if="${usuarios == null or usuarios.empty}" class="text-center py-4">
+                        <p class="text-muted">No hay usuarios registrados en el sistema.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Llamada al fragmento de confirmación de eliminación -->
+        <div th:replace="~{general/fragmentos :: confirmarEliminar(@{/usuario/eliminar}, 'idUsuario')}"></div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
