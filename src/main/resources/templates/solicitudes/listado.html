@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}">
+        <title>Solicitudes de Materiales</title>
+    </head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <div class="container my-4">
+            <div th:replace="~{general/fragmentos :: mostrarToast}"></div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2><i class="fas fa-clipboard-list"></i> Solicitudes de Materiales</h2>
+                <a th:if="${session.usuarioLogueado != null and (session.usuarioLogueado.rol.nombre == 'ADMIN' or session.usuarioLogueado.rol.nombre == 'INGENIERO')}"
+                   th:href="@{/solicitudes/reporte}" class="btn btn-outline-primary">
+                    <i class="fas fa-chart-bar"></i> Ver Reporte por Obra
+                </a>
+            </div>
+
+            <div class="card mb-4 shadow-sm" 
+                 th:if="${session.usuarioLogueado != null and (session.usuarioLogueado.rol.nombre == 'INGENIERO' or session.usuarioLogueado.rol.nombre == 'ADMIN')}">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Nueva Solicitud de Material para Obra</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/solicitudes/guardar}" th:object="${solicitud}" method="post" class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Obra destino</label>
+                            <select th:field="*{obra.idObra}" class="form-select" required>
+                                <option value="">Seleccione una obra...</option>
+                                <option th:each="o : ${obras}" th:value="${o.idObra}" th:text="${o.nombre}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Material requerido</label>
+                            <select th:field="*{material.idMaterial}" class="form-select" required>
+                                <option value="">Seleccione un material...</option>
+                                <option th:each="m : ${materiales}" th:value="${m.idMaterial}" 
+                                        th:text="${m.codigo + ' - ' + m.nombre + ' (Disp: ' + m.cantidadDisponible + ' ' + m.unidad + ')'}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Cantidad</label>
+                            <input type="number" th:field="*{cantidad}" min="1" class="form-control" required />
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="fas fa-paper-plane"></i> Solicitar
+                            </button>
+                        </div>
+                        <div class="col-12">
+                            <input type="text" th:field="*{observaciones}" class="form-control" placeholder="Observaciones adicionales (opcional)..." />
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Historial y Control de Despacho en Bodega</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Fecha</th>
+                                    <th>Obra</th>
+                                    <th>Material</th>
+                                    <th>Cantidad</th>
+                                    <th>Stock Actual</th>
+                                    <th>Estado</th>
+                                    <th>Observaciones</th>
+                                    <th th:if="${session.usuarioLogueado != null and (session.usuarioLogueado.rol.nombre == 'BODEGUERO' or session.usuarioLogueado.rol.nombre == 'ADMIN')}">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="s : ${solicitudes}">
+                                    <td th:text="${s.idSolicitud}"></td>
+                                    <td th:text="${s.fechaSolicitud}"></td>
+                                    <td th:text="${s.obra.nombre}"></td>
+                                    <td th:text="${s.material.nombre}"></td>
+                                    <td th:text="${s.cantidad + ' ' + s.material.unidad}"></td>
+                                    <td th:text="${s.material.cantidadDisponible}"></td>
+                                    <td>
+                                        <span th:if="${s.estado == 'PENDIENTE'}" class="badge bg-warning text-dark">PENDIENTE</span>
+                                        <span th:if="${s.estado == 'DESPACHADA'}" class="badge bg-success">DESPACHADA</span>
+                                        <span th:if="${s.estado == 'RECHAZADA'}" class="badge bg-danger">RECHAZADA</span>
+                                    </td>
+                                    <td th:text="${s.observaciones}"></td>
+                                    <td th:if="${session.usuarioLogueado != null and (session.usuarioLogueado.rol.nombre == 'BODEGUERO' or session.usuarioLogueado.rol.nombre == 'ADMIN')}">
+                                        <div th:if="${s.estado == 'PENDIENTE'}" class="btn-group btn-group-sm">
+                                            <a th:href="@{/solicitudes/despachar/{id}(id=${s.idSolicitud})}" class="btn btn-success">
+                                                Despachar
+                                            </a>
+                                            <a th:href="@{/solicitudes/rechazar/{id}(id=${s.idSolicitud})}" class="btn btn-danger">
+                                                Rechazar
+                                            </a>
+                                        </div>
+                                        <span th:if="${s.estado != 'PENDIENTE'}" class="text-muted small">Procesada</span>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(solicitudes)}">
+                                    <td colspan="9" class="text-center text-muted">No hay solicitudes registradas.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

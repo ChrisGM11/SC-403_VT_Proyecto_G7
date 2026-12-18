@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="https://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+        <!-- Header con el menú inteligente según el rol -->
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <div class="container mt-5">
+            <div class="p-5 mb-4 bg-dark rounded-3 border border-secondary">
+                <div class="container-fluid py-3">
+                    <h1 class="display-5 fw-bold">Bienvenido, <span class="text-warning" th:text="${session.usuarioLogueado.nombre}"></span></h1>
+                    <p class="col-md-8 fs-4 text-muted">Rol asignado: <span class="badge bg-info text-dark" th:text="${session.usuarioLogueado.rol.nombre}"></span></p>
+                    <hr class="my-4 border-secondary"/>
+                    <p class="text-muted">Utilice el menú superior para usar sus funciones deacuerdo a su perfil de trabajo.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
