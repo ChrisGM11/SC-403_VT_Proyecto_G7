@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/plantilla :: head}"></head>
+<body>
+<header th:replace="~{layout/plantilla :: header}"></header>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-3" th:text="#{restablecer.titulo}">Restablecer contraseña</h1>
+
+                    <!-- Token inválido o expirado -->
+                    <div th:unless="${tokenValido}">
+                        <div class="alert alert-danger" th:text="#{restablecer.token.invalido}"></div>
+                        <a class="btn btn-outline-primary w-100" th:href="@{/recuperar}"
+                           th:text="#{restablecer.solicitar.nuevo}">Solicitar un nuevo enlace</a>
+                    </div>
+
+                    <!-- Token válido -->
+                    <div th:if="${tokenValido}">
+                        <div class="alert alert-danger" th:if="${errorKey}" th:text="#{${errorKey}}"></div>
+
+                        <form th:action="@{/restablecer}" method="post">
+                            <input type="hidden" name="token" th:value="${token}">
+                            <div class="mb-3">
+                                <label for="password" class="form-label" th:text="#{restablecer.nueva}">Nueva contraseña</label>
+                                <input type="password" class="form-control" id="password" name="password"
+                                       minlength="8" required autofocus>
+                                <div class="form-text" th:text="#{restablecer.requisitos}">Mínimo 8 caracteres.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirmar" class="form-label" th:text="#{restablecer.confirmar}">Confirmar</label>
+                                <input type="password" class="form-control" id="confirmar" name="confirmar"
+                                       minlength="8" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100" th:text="#{restablecer.guardar}">Guardar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>

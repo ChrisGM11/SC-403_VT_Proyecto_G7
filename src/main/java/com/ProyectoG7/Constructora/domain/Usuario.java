@@ -12,38 +12,47 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "usuarios")
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = "usuario")
 public class Usuario implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+    @Column(name = "id_usuario")
     private Integer idUsuario;
 
-    @Column(length = 50, nullable = false)
-    @NotBlank
-    @Size(max = 50)
-    private String nombre;
+    @Column(name = "nombre_completo", nullable = false, length = 100)
+    private String nombreCompleto;
 
-    @Column(length = 100, nullable = false, unique = true)
-    @NotBlank
-    @Email
-    @Size(max = 100)
+    @Column(nullable = false, unique = true, length = 100)
     private String correo;
 
-    @Column(length = 255, nullable = false)
-    @NotBlank
-    private String contrasena;
+    @Column(nullable = false, length = 100)
+    private String password;
 
-    @Column(length = 1024)
-    @Size(max = 1024)
-    private String rutaImagen;
+    /** ADMIN, INGENIERO, BODEGUERO o CLIENTE */
+    @Column(nullable = false, length = 20)
+    private String rol;
 
-    @Column(name = "estado", nullable = false)
-    private boolean activo;
+    @Column(nullable = false)
+    private boolean activo = true;
 
-    @ManyToOne
-    @JoinColumn(name = "rol_id")
-    private Rol rol;
+    @Column(name = "reset_token", length = 100)
+    private String resetToken;
+
+    @Column(name = "token_expiracion")
+    private LocalDateTime tokenExpiracion;
 }

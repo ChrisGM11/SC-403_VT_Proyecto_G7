@@ -39,6 +39,10 @@ public class ObraController {
         } else {
             return "redirect:/principal";
         }
+
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("obras", obraService.listarObras());
         return "obras/listado";
     }
 

@@ -33,16 +33,27 @@
 
                                 <div class="mb-3">
                                     <label class="form-label text-white">Correo Electrónico</label>
+                                    <label class="form-label text-muted">Nombre</label>
+                                    <input type="text" th:field="*{nombre}" class="form-control" required="true"/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Apellidos</label>
+                                    <input type="text" th:field="*{apellidos}" class="form-control" required="true"/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Correo Electrónico</label>
                                     <input type="email" th:field="*{correo}" class="form-control" required="true"/>
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label text-white">Contraseña</label>
+                                    <label class="form-label text-muted">Contraseña</label>
                                     <input type="password" th:field="*{contrasena}" class="form-control" required="true"/>
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label text-white">Rol en el Sistema</label>
+                                    <label class="form-label text-muted">Rol en el Sistema</label>
                                     <select th:field="*{rol.idRol}" class="form-select bg-dark text-white border-secondary" required="true">
                                         <option value="">Seleccione un rol...</option>
                                         <option th:each="r : ${roles}" th:value="${r.idRol}" th:text="${r.nombre}"></option>

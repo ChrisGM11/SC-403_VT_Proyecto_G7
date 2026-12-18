@@ -9,4 +9,10 @@ import org.springframework.stereotype.Repository;
 public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
     // Consulta derivada útil para el inicio de sesión en la historia 1
     Optional<Usuario> findByCorreo(String correo);
+
+public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
+
+    Optional<Usuario> findByCorreo(String correo);
+
+    Optional<Usuario> findByResetToken(String resetToken);
 }

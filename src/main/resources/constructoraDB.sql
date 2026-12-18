@@ -157,7 +157,6 @@ CREATE TABLE IF NOT EXISTS obras (
         REFERENCES clientes(id_cliente)
 ) ENGINE=InnoDB;
 
-
 -- 6. TABLA DE SOLICITUDES PARA MATERIALES (Christian)
 CREATE TABLE IF NOT EXISTS solicitud_material (
     id_solicitud BIGINT NOT NULL AUTO_INCREMENT,

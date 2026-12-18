@@ -76,6 +76,7 @@ public class ClienteController {
             model.addAttribute("cliente", cliente);
             model.addAttribute("error",
                     "Ya existe un cliente con esa identificación.");
+
             return "clientes/formulario";
         }
 
@@ -90,10 +91,10 @@ public class ClienteController {
             }
 
             cliente.setActivo(existente.getActivo());
-            cliente.setUsuario(existente.getUsuario());
         }
 
         clienteService.guardarCliente(cliente);
+
         return "redirect:/clientes";
     }
 
@@ -125,6 +126,7 @@ public class ClienteController {
         if (!esAdministrador(session)) {
             return "redirect:/principal";
         }
+    public String desactivar(@PathVariable Long id) {
 
         Cliente cliente = clienteService.buscarCliente(id);
 
@@ -134,4 +136,5 @@ public class ClienteController {
 
         return "redirect:/clientes";
     }
+
 }
