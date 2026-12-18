@@ -1,0 +1,22 @@
+CREATE DATABASE IF NOT EXISTS constructora_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE constructora_db;
+
+CREATE TABLE IF NOT EXISTS material (
+  id_material         BIGINT       NOT NULL AUTO_INCREMENT,
+  codigo              VARCHAR(50)  NOT NULL,
+  nombre              VARCHAR(150) NOT NULL,
+  unidad              VARCHAR(30),
+  precio_referencia   DOUBLE,
+  cantidad_disponible INT,
+  existencia_minima   INT,
+  ruta_imagen         VARCHAR(255),
+  PRIMARY KEY (id_material)
+) ENGINE=InnoDB;
+
+INSERT INTO material (codigo, nombre, unidad, precio_referencia, cantidad_disponible, existencia_minima, ruta_imagen)
+VALUES  
+  ('MAT-001', 'Cemento Portland 50kg', 'saco', 8.50, 200, 50, '/img/materiales/cemento.jpg'),
+  ('MAT-002', 'Arena fina', 'm3', 25.00, 80, 20, '/img/materiales/arena.jpg'),
+  ('MAT-003', 'Varilla de acero 3/8"', 'unidad', 6.75, 15, 60, '/img/materiales/varilla.jpg'),
+  ('MAT-004', 'Bloque de concreto 15cm', 'unidad', 1.20, 40, 150, '/img/materiales/bloque.jpg'),
+  ('MAT-005', 'Pintura látex blanca', 'galón', 32.00, 3, 10, '/img/materiales/pintura.jpg');
