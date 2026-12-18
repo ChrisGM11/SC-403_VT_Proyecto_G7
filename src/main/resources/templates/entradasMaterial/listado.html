@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}">
+        <title>Entradas de Materiales</title>
+    </head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <div class="container my-4">
+            <div th:replace="~{general/fragmentos :: mostrarToast}"></div>
+
+            <h2 class="mb-3"><i class="fas fa-truck-loading"></i> Registro de Compras a Proveedores</h2>
+
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Registrar Nueva Entrada de Inventario</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/entradasMaterial/guardar}" th:object="${entrada}" method="post" class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Material recibido</label>
+                            <select th:field="*{material.idMaterial}" class="form-select" required>
+                                <option value="">Seleccione un material...</option>
+                                <option th:each="m : ${materiales}" th:value="${m.idMaterial}" 
+                                        th:text="${m.codigo + ' - ' + m.nombre + ' (' + m.unidad + ')'}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Proveedor</label>
+                            <input type="text" th:field="*{proveedor}" class="form-control" placeholder="Ej. Ferretería Central" required />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Cantidad recibida</label>
+                            <input type="number" th:field="*{cantidad}" min="1" class="form-control" required />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Costo Total de Compra (₡)</label>
+                            <input type="number" th:field="*{costoTotal}" step="0.01" min="0" class="form-control" required />
+                        </div>
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus-circle"></i> Registrar Entrada y Sumar Stock
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Historial de Compras Recibidas</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Fecha</th>
+                                    <th>Material</th>
+                                    <th>Proveedor</th>
+                                    <th>Cantidad Ingresada</th>
+                                    <th>Costo Total (₡)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="e : ${entradas}">
+                                    <td th:text="${e.idEntrada}"></td>
+                                    <td th:text="${e.fechaEntrada}"></td>
+                                    <td th:text="${e.material.nombre}"></td>
+                                    <td th:text="${e.proveedor}"></td>
+                                    <td th:text="${e.cantidad + ' ' + e.material.unidad}"></td>
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(e.costoTotal, 1, 'COMMA', 2, 'POINT')}"></td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(entradas)}">
+                                    <td colspan="6" class="text-center text-muted">No hay entradas de materiales registradas.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
+

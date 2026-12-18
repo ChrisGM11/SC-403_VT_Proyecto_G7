@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}">
+        <title>Reporte de Materiales por Obra</title>
+    </head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <div class="container my-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2><i class="fas fa-file-invoice-dollar"></i> Reporte de Materiales Despachados por Obra</h2>
+                <a th:href="@{/solicitudes/listado}" class="btn btn-secondary">Volver a Solicitudes</a>
+            </div>
+
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <form th:action="@{/solicitudes/reporte}" method="get" class="row g-3 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label">Obra</label>
+                            <select name="idObra" class="form-select">
+                                <option value="0">-- Todas las obras --</option>
+                                <option th:each="o : ${obras}" th:value="${o.idObra}" 
+                                        th:text="${o.nombre + ' (Presupuesto: ₡' + o.presupuesto + ')'}"
+                                        th:selected="${idObraSeleccionada != null and idObraSeleccionada == o.idObra}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Fecha Inicio</label>
+                            <input type="date" name="fechaInicio" th:value="${fechaInicio}" class="form-control" required />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Fecha Fin</label>
+                            <input type="date" name="fechaFin" th:value="${fechaFin}" class="form-control" required />
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search"></i> Generar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div th:if="${resultados != null}" class="card shadow-sm">
+                <div class="card-header bg-dark text-white d-flex justify-content-between">
+                    <span>Resultados del <strong th:text="${fechaInicio}"></strong> al <strong th:text="${fechaFin}"></strong></span>
+                    <span>Total Despachado: <strong th:text="'₡' + ${#numbers.formatDecimal(totalGastado, 1, 'COMMA', 2, 'POINT')}"></strong></span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Fecha Despacho</th>
+                                    <th>Obra</th>
+                                    <th>Presupuesto Obra</th>
+                                    <th>Material</th>
+                                    <th>Cantidad</th>
+                                    <th>Costo Unitario</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="r : ${resultados}">
+                                    <td th:text="${r.fechaSolicitud}"></td>
+                                    <td th:text="${r.obra.nombre}"></td>
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(r.obra.presupuesto, 1, 'COMMA', 2, 'POINT')}"></td>
+                                    <td th:text="${r.material.nombre}"></td>
+                                    <td th:text="${r.cantidad + ' ' + r.material.unidad}"></td>
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(r.costoUnitario, 1, 'COMMA', 2, 'POINT')}"></td>
+                                    <td class="fw-bold" th:text="'₡' + ${#numbers.formatDecimal(r.costoTotal, 1, 'COMMA', 2, 'POINT')}"></td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(resultados)}">
+                                    <td colspan="7" class="text-center text-muted">No se encontraron materiales despachados en ese rango de fechas.</td>
+                                </tr>
+                            </tbody>
+                            <tfoot th:if="${!#lists.isEmpty(resultados)}" class="table-secondary fw-bold">
+                                <tr>
+                                    <td colspan="6" class="text-end">COSTO TOTAL DE MATERIALES DESPACHADOS:</td>
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(totalGastado, 1, 'COMMA', 2, 'POINT')}"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

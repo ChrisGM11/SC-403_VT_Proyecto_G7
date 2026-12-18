@@ -156,3 +156,30 @@ CREATE TABLE IF NOT EXISTS obras (
         FOREIGN KEY (id_cliente)
         REFERENCES clientes(id_cliente)
 ) ENGINE=InnoDB;
+
+-- 6. TABLA DE SOLICITUDES PARA MATERIALES (Christian)
+CREATE TABLE IF NOT EXISTS solicitud_material (
+    id_solicitud BIGINT NOT NULL AUTO_INCREMENT,
+    id_obra BIGINT NOT NULL,
+    id_material BIGINT NOT NULL,
+    cantidad INT NOT NULL,
+    costo_unitario DOUBLE NOT NULL,
+    fecha_solicitud DATE NOT NULL,
+    estado VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+    observaciones VARCHAR(255),
+    PRIMARY KEY (id_solicitud),
+    CONSTRAINT fk_solicitud_obra FOREIGN KEY (id_obra) REFERENCES obras(id_obra),
+    CONSTRAINT fk_solicitud_material FOREIGN KEY (id_material) REFERENCES material(id_material)
+) ENGINE=InnoDB;
+
+-- 7. TABLA DE ENTRADAS PARA MATERIALES (Christian)
+CREATE TABLE IF NOT EXISTS entrada_material (
+    id_entrada BIGINT NOT NULL AUTO_INCREMENT,
+    id_material BIGINT NOT NULL,
+    proveedor VARCHAR(150) NOT NULL,
+    cantidad INT NOT NULL,
+    costo_total DOUBLE NOT NULL,
+    fecha_entrada DATE NOT NULL,
+    PRIMARY KEY (id_entrada),
+    CONSTRAINT fk_entrada_material FOREIGN KEY (id_material) REFERENCES material(id_material)
+) ENGINE=InnoDB;

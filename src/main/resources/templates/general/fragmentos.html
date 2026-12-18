@@ -91,21 +91,36 @@
                                         Cotizaciones
                                     </a>
                                 </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/entradasMaterial/listado}">
+                                        Compras recibidas
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/solicitudes/listado}">
+                                        Solicitar materiales
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/solicitudes/listado}">
+                                        Despachar solicitudes
+                                    </a>
+                                </li>
                             </ul>
                         </li>
 
                         <!-- 2. ingeniero o maestro de obras -->
                         <th:block th:if="${session.usuarioLogueado != null and session.usuarioLogueado.rol?.nombre == 'INGENIERO'}">
                             <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-helmet-safety me-1"></i> Mis Obras</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-cart-flatbed me-1"></i> Pedir Materiales</a></li>
+                            <li class="nav-item"><a class="nav-link" th:href="@{/solicitudes/listado}"><i class="fa-solid fa-cart-flatbed me-1"></i> Pedir Materiales</a></li>
                             <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-chart-line me-1"></i> Registrar Avances</a></li>
                         </th:block>
 
                         <!-- bodeguero -->
                         <th:block th:if="${session.usuarioLogueado != null and session.usuarioLogueado.rol?.nombre == 'BODEGUERO'}">
                             <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-boxes-stacked me-1"></i> Inventario</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-clipboard-check me-1"></i> Despachar Solicitudes</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-bag-shopping me-1"></i> Compras Recibidas</a></li>
+                            <li class="nav-item"><a class="nav-link" th:href="@{/solicitudes/listado}"><i class="fa-solid fa-clipboard-check me-1"></i> Despachar Solicitudes</a></li>
+                            <li class="nav-item"><a class="nav-link" th:href="@{/entradasMaterial/listado}"><i class="fa-solid fa-bag-shopping me-1"></i> Compras Recibidas</a></li>
                         </th:block>
 
                         <!-- cliente -->
